@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades de los Materiales - 3° Grado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            font-size: 2.5em;
+            color: #FFD700;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            max-width: 950px;
+            overflow-y: auto;  
+        }
+        
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .keyword {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: rgb(5, 5, 5);
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .examples {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: nowrap;
+        }
+        
+        .example {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 15px;
+            border: 3px solid #4facfe;
+            flex: 1;
+            min-width: 180px;
+            max-width: 250px;
+        }
+        
+        .example strong {
+            color: #030303;
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1000px;
+            z-index: 1000;
+        }
+        
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #4facfe;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.3em;
+            margin-top: 20px;
+        }
+        
+        .properties {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 5px solid #4facfe;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .uses {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">7</span>
+        </div>
+        
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <h1>⚙️ Propiedades de los Materiales ⚙️</h1>
+            <div class="content">
+                <div class="icon">🔍🧪🔬</div>
+                <h2>3° Grado</h2>
+                <p class="subtitle">Características que hacen único a cada material</p>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Introducción -->
+        <div class="slide">
+            <h2>¿Qué son las Propiedades?</h2>
+            <div class="content">
+                <div class="icon">📊</div>
+                <p class="subtitle" style="font-size: 1.4em; margin-bottom: 30px;">
+                    Son las características que hacen diferentes a los materiales
+                </p>
+                <div class="keywords">
+                    <div class="keyword">💪 Dureza</div>
+                    <div class="keyword">🌊 Elasticidad</div>
+                    <div class="keyword">👁️ Transparencia</div>
+                    <div class="keyword">🛡️ Resistencia</div>
+                    <div class="keyword">🔥 Conducción del calor</div>
+                    <div class="keyword">⚡ Electricidad</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Importancia -->
+        <div class="slide">
+            <h2>¿Por qué son importantes?</h2>
+            <div class="content">
+                <div class="icon">💡</div>
+                <div class="properties">
+                    <p style="font-size: 1.3em; margin-bottom: 15px;">
+                        <strong>Nos ayudan a elegir el material correcto</strong>
+                    </p>
+                    <p style="font-size: 1.2em;">
+                        Cada material sirve para fabricar elementos específicos según sus propiedades
+                    </p>
+                </div>
+                <div class="examples" style="margin-top: 40px;">
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">❌</div>
+                        <strong>NO usamos</strong>
+                        <p>Vidrio para pelotas</p>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">❌</div>
+                        <strong>NO usamos</strong>
+                        <p>Goma para ollas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: La Goma -->
+        <div class="slide">
+            <h2> La Goma (Material Flexible)</h2>
+            <div class="content">
+                <div class="properties">
+                    <strong style="color: #4facfe; font-size: 1.3em;">Propiedades:</strong>
+                    <div class="keywords" style="margin: 20px 0;">
+                        <div class="keyword">🌊 Elástica</div>
+                        <div class="keyword">🪶 Ligera</div>
+                        <div class="keyword">🤸 Flexible</div>
+                        <div class="keyword">💧 Impermeable</div>
+                    </div>
+                </div>
+                <div class="uses">
+                    <p style="margin-bottom: 10px;"><strong>Se estira y vuelve a su forma normal</strong></p>
+                    <p>No deja pasar el agua ni el aire</p>
+                </div>
+                <div class="examples" style="margin-top: 30px;">
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🎈</div>
+                        <strong>Globos</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🛞</div>
+                        <strong>Ruedas</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🧤</div>
+                        <strong>Guantes</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">⚽</div>
+                        <strong>Pelotas</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: La Madera -->
+        <div class="slide">
+            <h2> La Madera</h2>
+            <div class="content">
+                <div class="icon">🌳</div>
+                <div class="properties">
+                    <strong style="color: #4facfe; font-size: 1.3em;">Propiedades:</strong>
+                    <div class="keywords" style="margin: 20px 0;">
+                        <div class="keyword">🌳 De los árboles</div>
+                        <div class="keyword">✂️ Fácil de trabajar</div>
+                        <div class="keyword">🎨 Se puede moldear</div>
+                    </div>
+                </div>
+                <div class="uses">
+                    <p><strong>Se puede:</strong> Cortar, lijar, pintar y darle diferentes formas</p>
+                </div>
+                <div class="examples" style="margin-top: 30px;">
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🪑</div>
+                        <strong>Muebles</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🏠</div>
+                        <strong>Casas</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🧸</div>
+                        <strong>Juguetes</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: El Metal -->
+        <div class="slide">
+            <h2> El Metal</h2>
+            <div class="content">
+                <div class="icon">⚙️</div>
+                <div class="properties">
+                    <strong style="color: #4facfe; font-size: 1.3em;">Propiedades:</strong>
+                    <div class="keywords" style="margin: 20px 0;">
+                        <div class="keyword">💪 Duro</div>
+                        <div class="keyword">🛡️ Fuerte</div>
+                        <div class="keyword">🔥 Conduce calor</div>
+                        <div class="keyword">⚡ Conduce electricidad</div>
+                    </div>
+                </div>
+                <div class="uses">
+                    <p><strong>Muy importante para el crecimiento de la sociedad</strong></p>
+                </div>
+                <div class="examples" style="margin-top: 30px;">
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🔨</div>
+                        <strong>Herramientas</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🚗</div>
+                        <strong>Autos</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🏢</div>
+                        <strong>Estructuras</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: El Vidrio -->
+        <div class="slide">
+            <h2> El Vidrio</h2>
+            <div class="content">
+                <div class="icon">✨</div>
+                <div class="properties">
+                    <strong style="color: #4facfe; font-size: 1.3em;">Propiedades:</strong>
+                    <div class="keywords" style="margin: 20px 0;">
+                        <div class="keyword">💪 Duro</div>
+                        <div class="keyword">✨ Liso</div>
+                        <div class="keyword">👁️ Transparente</div>
+                        <div class="keyword">☀️ Deja pasar la luz</div>
+                    </div>
+                </div>
+                <div class="uses">
+                    <p><strong>Ayuda al ahorro de energía eléctrica</strong> (deja pasar luz solar)</p>
+                </div>
+                <div class="warning">
+                    <strong>⚠️ Precaución:</strong> Es frágil y se rompe con facilidad
+                </div>
+                <div class="examples" style="margin-top: 30px;">
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🪟</div>
+                        <strong>Ventanas</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🥤</div>
+                        <strong>Vasos</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">🍾</div>
+                        <strong>Botellas</strong>
+                    </div>
+                    <div class="example">
+                        <div class="icon" style="font-size: 2.5em;">👓</div>
+                        <strong>Lentes</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button onclick="previousSlide()">⬅️ Anterior</button>
+            <button onclick="nextSlide()">Siguiente ➡️</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+    </script>
+</body>
+</html>
